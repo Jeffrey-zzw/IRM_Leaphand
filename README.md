@@ -45,6 +45,7 @@
 
 - [`workspace_setup/`](irm-hand-driver-main-main/workspace_setup/) 只是旧机器脚本与依赖的快照。脚本期待已编译的 `~/inhand_ws/devel_isolated/`，并包含 `/home/irm/miniconda3` 等本机路径；新机器应先检查并修改这些路径。
 - 备份中的启动文件可能仍引用旧位置，例如守护驱动默认读取 `/home/irm/irm-hand-driver-main/scripts/FT_motor_test_joint_limits.json`；新机器应检查或通过启动参数指定实际路径。
+- 项目保留了模型文件使用的符号链接，带解释器声明的脚本也在 Git 中标记为可执行。建议在 Ubuntu 上直接克隆仓库；从 Windows 普通复制文件可能丢失这些信息，需要重新检查。
 - 策略权重 `runs/`、抓取缓存 `cache/`、完整运行日志、ROS 构建结果、Isaac Gym 安装包和独立的评测仓库不在这份快照中。权重与缓存的下载入口见[上游 README](inhand-reorientation-backup-taskB/README.md)；实际恢复还需要检查文件版本与路径。
 - 原始实验命令和参数散见于各目录的 README 和 `命令.txt`。它们描述的是当时的机器和代码版本，不应在新设备上不经检查直接执行。
 
