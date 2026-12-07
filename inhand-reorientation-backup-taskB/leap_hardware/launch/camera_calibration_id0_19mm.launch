@@ -1,0 +1,10 @@
+<!-- Camera and ID 0/19 mm AprilTag detection only; no hand actuation. -->
+<launch>
+  <arg name="camera_serial" default="130322273850" />
+  <arg name="camera_name" default="camera_d405" />
+  <include file="$(find leap_hardware)/launch/camera_tag_check.launch">
+    <arg name="camera_serial" value="$(arg camera_serial)" />
+    <arg name="camera_name" value="$(arg camera_name)" />
+    <arg name="tags_file" value="$(find leap_hardware)/config/tags_calibration_id0_19mm.yaml" />
+  </include>
+</launch>

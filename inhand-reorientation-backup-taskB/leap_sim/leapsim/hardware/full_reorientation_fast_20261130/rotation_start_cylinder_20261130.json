@@ -1,0 +1,7 @@
+{
+  "frame_id": "world",
+  "theta_convention": "Cube-edge yaw folded modulo 90 degrees to [-45,45]; counterclockwise from above is positive.",
+  "center_xy_mm": [-49.17, 30.00],
+  "radius_mm": 10.0,
+  "theta_deg": [-20.3, 16.0]
+}

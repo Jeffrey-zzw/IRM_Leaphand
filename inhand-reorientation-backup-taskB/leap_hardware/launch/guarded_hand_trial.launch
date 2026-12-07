@@ -1,0 +1,22 @@
+<!-- This launch moves the hand: use only with an observer and accessible power switch. -->
+<launch>
+  <arg name="port" default="/dev/ttyACM0" />
+  <arg name="joint_limits_file" default="/home/irm/irm-hand-driver-main/scripts/FT_motor_test_joint_limits.json" />
+  <arg name="speed_raw" default="1" />
+  <arg name="accel_raw" default="1" />
+  <arg name="max_temp_c" default="55" />
+  <arg name="record_motors" default="true" />
+  <arg name="motor_log_dir" default="$(env HOME)/inhand_ws/logs/motor_sessions" />
+  <arg name="plot_position_error_only" default="false" />
+  <node pkg="leap_hardware" name="leaphand_node" type="leapnode_guarded.py" output="screen" required="true">
+    <param name="port" value="$(arg port)" />
+    <param name="baudrate" value="1000000" type="int" />
+    <param name="joint_limits_file" value="$(arg joint_limits_file)" />
+    <param name="speed_raw" value="$(arg speed_raw)" type="int" />
+    <param name="accel_raw" value="$(arg accel_raw)" type="int" />
+    <param name="max_temp_c" value="$(arg max_temp_c)" type="int" />
+    <param name="record_motors" value="$(arg record_motors)" type="bool" />
+    <param name="motor_log_dir" value="$(arg motor_log_dir)" />
+    <param name="plot_position_error_only" value="$(arg plot_position_error_only)" type="bool" />
+  </node>
+</launch>

@@ -1,0 +1,122 @@
+{
+  "source_session": "/home/irm/inhand_ws/logs/motor_sessions/20261125_164832_238956_58167",
+  "source_phase": "ROT_CW",
+  "source_action_elapsed_s": "22.051425",
+  "source_phase_start_timestamp": "2026-11-25T16:48:54.290373+08:00",
+  "source_phase_end_event": "stop",
+  "source_phase_end_detail": "torque release: {0: True, 1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True}",
+  "source_first_frame_elapsed_s": "22.142422",
+  "source_last_frame_elapsed_s": "43.952789",
+  "frame_count": 439,
+  "duration_s": "21.810367",
+  "motor_ids": [
+    1,
+    5,
+    9
+  ],
+  "source_speed_raw": 50,
+  "source_accel_raw": 50,
+  "source_settings_by_motor": {
+    "1": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "5": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "9": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    }
+  },
+  "initial_feedback": {
+    "1": {
+      "elapsed_s": "22.056780",
+      "position_ticks": "2477",
+      "position_deg": "37.705078",
+      "motor_internal_target_ticks": "2481",
+      "velocity_deg_s": "-8.784",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 85.642
+    },
+    "5": {
+      "elapsed_s": "22.060888",
+      "position_ticks": "2317",
+      "position_deg": "23.642578",
+      "motor_internal_target_ticks": "2344",
+      "velocity_deg_s": "4.392",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 81.534
+    },
+    "9": {
+      "elapsed_s": "22.063637",
+      "position_ticks": "2518",
+      "position_deg": "41.308594",
+      "motor_internal_target_ticks": "2521",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 78.785
+    }
+  },
+  "command_range_deg": {
+    "1": [
+      25.224609375,
+      75.05859375
+    ],
+    "5": [
+      -7.646484375,
+      68.5546875
+    ],
+    "9": [
+      26.982421875,
+      67.763671875
+    ]
+  },
+  "peak_tracking_error_by_motor": {
+    "1": {
+      "elapsed_s": "40.856589",
+      "host_target_deg": "59.0625",
+      "motor_internal_target_deg": "59.0625",
+      "position_deg": "51.679688",
+      "host_tracking_error_deg": "-7.382812"
+    },
+    "5": {
+      "elapsed_s": "41.536522",
+      "host_target_deg": "48.164062",
+      "motor_internal_target_deg": "2.988281",
+      "position_deg": "0.351562",
+      "host_tracking_error_deg": "-47.8125"
+    },
+    "9": {
+      "elapsed_s": "23.864980",
+      "host_target_deg": "38.935547",
+      "motor_internal_target_deg": "38.496094",
+      "position_deg": "34.628906",
+      "host_tracking_error_deg": "-4.306641"
+    }
+  },
+  "original_peak_id5": {
+    "elapsed_s": "41.536522",
+    "host_target_deg": "48.164062",
+    "motor_internal_target_deg": "2.988281",
+    "position_deg": "0.351562",
+    "host_tracking_error_deg": "-47.8125"
+  },
+  "note": "Original broadcast targets and timestamps; initial feedback is asynchronous."
+}

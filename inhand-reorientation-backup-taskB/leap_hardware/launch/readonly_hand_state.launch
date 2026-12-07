@@ -1,0 +1,20 @@
+<!-- Read servo state only. This launch sends no motor movement or torque writes. -->
+<launch>
+  <arg name="port" default="/dev/ttyACM0" />
+  <arg name="baudrate" default="1000000" />
+
+  <include file="$(find my_robot_description)/launch/load_leaphand.launch" />
+  <node pkg="leap_hardware" type="readonly_leap_position.py"
+        name="readonly_leap_position" output="screen" required="true">
+    <param name="port" value="$(arg port)" />
+    <param name="baudrate" type="int" value="$(arg baudrate)" />
+    <rosparam param="motor_ids">[8, 9, 10, 11]</rosparam>
+  </node>
+  <node pkg="leap_hardware" type="readonly_finger_joint_state.py"
+        name="readonly_leap_joint_state_publisher" output="screen" required="true">
+  </node>
+  <node pkg="robot_state_publisher" type="robot_state_publisher"
+        name="readonly_robot_state_publisher" output="screen" required="true">
+    <remap from="joint_states" to="/readonly_calibration/joint_states" />
+  </node>
+</launch>

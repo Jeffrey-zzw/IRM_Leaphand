@@ -1,0 +1,23 @@
+<!-- Read all hand joints and show them in RViz; reuse any existing camera. -->
+<launch>
+  <arg name="port" default="/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C84289212-if00" />
+
+  <node pkg="leap_hardware" type="readonly_leap_position.py"
+        name="readonly_leap_position" output="screen" required="true">
+    <param name="port" value="$(arg port)" />
+    <param name="baudrate" type="int" value="1000000" />
+    <rosparam param="motor_ids">[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]</rosparam>
+  </node>
+
+  <node pkg="leap_hardware" type="leap_joint_state_publisher.py"
+        name="leap_joint_state_publisher" output="screen" required="true">
+    <remap from="/leap_position" to="/readonly_calibration/leap_position" />
+  </node>
+
+  <node pkg="leap_hardware" type="task_target_markers.py"
+        name="task_target_markers" output="screen" />
+
+  <include file="$(find my_robot_description)/launch/view_leaphand.launch">
+    <arg name="use_slider" value="false" />
+  </include>
+</launch>

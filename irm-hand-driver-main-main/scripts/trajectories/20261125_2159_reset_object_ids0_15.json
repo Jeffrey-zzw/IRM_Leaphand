@@ -1,0 +1,513 @@
+{
+  "source_session": "/home/irm/inhand_ws/logs/motor_sessions/20261125_215811_592787_194046",
+  "source_phase": "RESET_OBJECT_ROT",
+  "source_action_elapsed_s": "70.394283",
+  "source_phase_start_timestamp": "2026-11-25T21:59:21.987065+08:00",
+  "source_phase_end_event": "action",
+  "source_phase_end_detail": "动作分支结束: RESET_OBJECT，正在报告动作结果",
+  "source_action_end_elapsed_s": "75.824116",
+  "source_first_frame_elapsed_s": "70.419801",
+  "source_last_frame_elapsed_s": "75.466368",
+  "frame_count": 93,
+  "duration_s": "5.046567",
+  "motor_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "source_speed_raw": 50,
+  "source_accel_raw": 50,
+  "source_settings_by_motor": {
+    "0": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "1": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "2": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "3": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "4": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "5": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "6": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "7": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "8": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "9": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "10": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "11": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "12": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "13": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "14": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    },
+    "15": {
+      "speed_raw": [
+        50
+      ],
+      "accel_raw": [
+        50
+      ]
+    }
+  },
+  "initial_feedback": {
+    "0": {
+      "elapsed_s": "70.350019",
+      "position_ticks": "1363",
+      "position_deg": "-60.205078",
+      "motor_internal_target_ticks": "1365",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 69.782
+    },
+    "1": {
+      "elapsed_s": "70.350836",
+      "position_ticks": "2574",
+      "position_deg": "46.230469",
+      "motor_internal_target_ticks": "2580",
+      "velocity_deg_s": "4.392",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 68.965
+    },
+    "2": {
+      "elapsed_s": "70.351565",
+      "position_ticks": "2611",
+      "position_deg": "49.482422",
+      "motor_internal_target_ticks": "2611",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 68.236
+    },
+    "3": {
+      "elapsed_s": "70.352206",
+      "position_ticks": "2814",
+      "position_deg": "67.324219",
+      "motor_internal_target_ticks": "2813",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 67.595
+    },
+    "4": {
+      "elapsed_s": "70.353278",
+      "position_ticks": "2048",
+      "position_deg": "0.0",
+      "motor_internal_target_ticks": "2047",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 66.523
+    },
+    "5": {
+      "elapsed_s": "70.353930",
+      "position_ticks": "2256",
+      "position_deg": "18.28125",
+      "motor_internal_target_ticks": "2263",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 65.871
+    },
+    "6": {
+      "elapsed_s": "70.354681",
+      "position_ticks": "2833",
+      "position_deg": "68.994141",
+      "motor_internal_target_ticks": "2833",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 65.12
+    },
+    "7": {
+      "elapsed_s": "70.355389",
+      "position_ticks": "2726",
+      "position_deg": "59.589844",
+      "motor_internal_target_ticks": "2725",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 64.412
+    },
+    "8": {
+      "elapsed_s": "70.356083",
+      "position_ticks": "2732",
+      "position_deg": "60.117188",
+      "motor_internal_target_ticks": "2730",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 63.718
+    },
+    "9": {
+      "elapsed_s": "70.356786",
+      "position_ticks": "2575",
+      "position_deg": "46.318359",
+      "motor_internal_target_ticks": "2580",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 63.015
+    },
+    "10": {
+      "elapsed_s": "70.357447",
+      "position_ticks": "2611",
+      "position_deg": "49.482422",
+      "motor_internal_target_ticks": "2611",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 62.354
+    },
+    "11": {
+      "elapsed_s": "70.358057",
+      "position_ticks": "2813",
+      "position_deg": "67.236328",
+      "motor_internal_target_ticks": "2813",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 61.744
+    },
+    "12": {
+      "elapsed_s": "70.358757",
+      "position_ticks": "2091",
+      "position_deg": "3.779297",
+      "motor_internal_target_ticks": "2101",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 61.044
+    },
+    "13": {
+      "elapsed_s": "70.359413",
+      "position_ticks": "3197",
+      "position_deg": "100.986328",
+      "motor_internal_target_ticks": "3196",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 60.388
+    },
+    "14": {
+      "elapsed_s": "70.360115",
+      "position_ticks": "2793",
+      "position_deg": "65.478516",
+      "motor_internal_target_ticks": "2794",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 59.686
+    },
+    "15": {
+      "elapsed_s": "70.360809",
+      "position_ticks": "2972",
+      "position_deg": "81.210938",
+      "motor_internal_target_ticks": "2971",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "50",
+      "age_before_first_frame_ms": 58.992
+    }
+  },
+  "command_range_deg": {
+    "0": [
+      -60.029296875,
+      -59.853515625
+    ],
+    "1": [
+      36.5625,
+      46.7578125
+    ],
+    "2": [
+      49.482421875,
+      107.9296875
+    ],
+    "3": [
+      4.921875,
+      67.412109375
+    ],
+    "4": [
+      -12.48046875,
+      7.294921875
+    ],
+    "5": [
+      18.369140625,
+      79.013671875
+    ],
+    "6": [
+      -29.00390625,
+      69.08203125
+    ],
+    "7": [
+      42.36328125,
+      107.490234375
+    ],
+    "8": [
+      59.94140625,
+      59.94140625
+    ],
+    "9": [
+      34.453125,
+      46.7578125
+    ],
+    "10": [
+      49.482421875,
+      107.9296875
+    ],
+    "11": [
+      2.98828125,
+      67.32421875
+    ],
+    "12": [
+      3.8671875,
+      4.658203125
+    ],
+    "13": [
+      100.8984375,
+      101.162109375
+    ],
+    "14": [
+      65.56640625,
+      65.56640625
+    ],
+    "15": [
+      81.123046875,
+      81.298828125
+    ]
+  },
+  "peak_tracking_error_by_motor": {
+    "0": {
+      "elapsed_s": "70.462176",
+      "host_target_deg": "-60.029297",
+      "motor_internal_target_deg": "-60.029297",
+      "position_deg": "-60.205078",
+      "host_tracking_error_deg": "-0.175781"
+    },
+    "1": {
+      "elapsed_s": "74.204602",
+      "host_target_deg": "37.880859",
+      "motor_internal_target_deg": "37.792969",
+      "position_deg": "36.650391",
+      "host_tracking_error_deg": "-1.230469"
+    },
+    "2": {
+      "elapsed_s": "71.822627",
+      "host_target_deg": "105.996094",
+      "motor_internal_target_deg": "102.832031",
+      "position_deg": "101.425781",
+      "host_tracking_error_deg": "-4.570312"
+    },
+    "3": {
+      "elapsed_s": "70.579830",
+      "host_target_deg": "59.0625",
+      "motor_internal_target_deg": "62.490234",
+      "position_deg": "64.072266",
+      "host_tracking_error_deg": "5.009766"
+    },
+    "4": {
+      "elapsed_s": "72.502221",
+      "host_target_deg": "-7.822266",
+      "motor_internal_target_deg": "-8.525391",
+      "position_deg": "-8.964844",
+      "host_tracking_error_deg": "-1.142578"
+    },
+    "5": {
+      "elapsed_s": "74.094063",
+      "host_target_deg": "74.179688",
+      "motor_internal_target_deg": "77.607422",
+      "position_deg": "77.871094",
+      "host_tracking_error_deg": "3.691406"
+    },
+    "6": {
+      "elapsed_s": "74.320374",
+      "host_target_deg": "-4.394531",
+      "motor_internal_target_deg": "-12.392578",
+      "position_deg": "-13.623047",
+      "host_tracking_error_deg": "-9.228516"
+    },
+    "7": {
+      "elapsed_s": "72.954887",
+      "host_target_deg": "77.167969",
+      "motor_internal_target_deg": "73.652344",
+      "position_deg": "72.070312",
+      "host_tracking_error_deg": "-5.097656"
+    },
+    "8": {
+      "elapsed_s": "70.470024",
+      "host_target_deg": "59.941406",
+      "motor_internal_target_deg": "59.941406",
+      "position_deg": "60.117188",
+      "host_tracking_error_deg": "0.175781"
+    },
+    "9": {
+      "elapsed_s": "74.322450",
+      "host_target_deg": "37.265625",
+      "motor_internal_target_deg": "36.914062",
+      "position_deg": "36.298828",
+      "host_tracking_error_deg": "-0.966797"
+    },
+    "10": {
+      "elapsed_s": "71.828241",
+      "host_target_deg": "105.996094",
+      "motor_internal_target_deg": "103.095703",
+      "position_deg": "102.128906",
+      "host_tracking_error_deg": "-3.867188"
+    },
+    "11": {
+      "elapsed_s": "74.323841",
+      "host_target_deg": "18.017578",
+      "motor_internal_target_deg": "14.589844",
+      "position_deg": "13.095703",
+      "host_tracking_error_deg": "-4.921875"
+    },
+    "12": {
+      "elapsed_s": "73.752199",
+      "host_target_deg": "4.658203",
+      "motor_internal_target_deg": "4.658203",
+      "position_deg": "3.779297",
+      "host_tracking_error_deg": "-0.878906"
+    },
+    "13": {
+      "elapsed_s": "72.055558",
+      "host_target_deg": "100.898438",
+      "motor_internal_target_deg": "100.898438",
+      "position_deg": "101.074219",
+      "host_tracking_error_deg": "0.175781"
+    },
+    "14": {
+      "elapsed_s": "70.475068",
+      "host_target_deg": "65.566406",
+      "motor_internal_target_deg": "65.566406",
+      "position_deg": "65.478516",
+      "host_tracking_error_deg": "-0.087891"
+    },
+    "15": {
+      "elapsed_s": "71.382117",
+      "host_target_deg": "81.123047",
+      "motor_internal_target_deg": "81.123047",
+      "position_deg": "81.210938",
+      "host_tracking_error_deg": "0.087891"
+    }
+  },
+  "original_peak_id5": {
+    "elapsed_s": "74.094063",
+    "host_target_deg": "74.179688",
+    "motor_internal_target_deg": "77.607422",
+    "position_deg": "77.871094",
+    "host_tracking_error_deg": "3.691406"
+  },
+  "note": "Original logged upper-computer broadcast ticks and timestamps. Initial motor feedback is the newest per motor before the simulator start event; readings are asynchronous."
+}

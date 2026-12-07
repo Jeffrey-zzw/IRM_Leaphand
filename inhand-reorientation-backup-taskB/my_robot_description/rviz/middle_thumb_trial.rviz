@@ -1,0 +1,391 @@
+Panels:
+  - Class: rviz/Displays
+    Help Height: 138
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /Status1
+        - /RobotModel1
+        - /Axes1
+      Splitter Ratio: 0.4481707215309143
+    Tree Height: 767
+  - Class: rviz/Selection
+    Name: Selection
+  - Class: rviz/Tool Properties
+    Expanded:
+      - /2D Pose Estimate1
+      - /2D Nav Goal1
+      - /Publish Point1
+    Name: Tool Properties
+    Splitter Ratio: 0.5886790156364441
+  - Class: rviz/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+  - Class: rviz/Time
+    Name: Time
+    SyncMode: 0
+    SyncSource: Image
+Preferences:
+  PromptSaveOnExit: true
+Toolbars:
+  toolButtonStyle: 2
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        dip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        dip_2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        dip_3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        finger1_tip_center:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        finger2_tip_center:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        finger3_tip_center:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fingertip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fingertip_2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fingertip_2_new:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fingertip_3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fingertip_3_new:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fingertip_new:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        mcp_joint:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        mcp_joint_2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        mcp_joint_3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        palm_lower:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pip_2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pip_3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pip_4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        thumb_dip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        thumb_fingertip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        thumb_fingertip_new:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        thumb_pip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        thumb_tip_center:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        world:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+      Name: RobotModel
+      Robot Description: robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Class: rviz/TF
+      Enabled: false
+      Filter (blacklist): ""
+      Filter (whitelist): ""
+      Frame Timeout: 15
+      Frames:
+        All Enabled: false
+        camera_d405_color_frame:
+          Value: true
+        camera_d405_color_optical_frame:
+          Value: true
+        camera_d405_depth_frame:
+          Value: true
+        camera_d405_depth_optical_frame:
+          Value: true
+        camera_d405_link:
+          Value: true
+        cube:
+          Value: true
+        finger1_tip_center:
+          Value: false
+        finger2_tip_center:
+          Value: false
+        finger3_tip_center:
+          Value: false
+        fingertip:
+          Value: false
+        fingertip_2:
+          Value: false
+        fingertip_2_new:
+          Value: false
+        fingertip_3:
+          Value: false
+        fingertip_3_new:
+          Value: false
+        fingertip_new:
+          Value: false
+        palm_lower:
+          Value: false
+        tag_44:
+          Value: true
+        thumb_fingertip:
+          Value: false
+        thumb_fingertip_new:
+          Value: false
+        thumb_tip_center:
+          Value: false
+        world:
+          Value: false
+      Marker Alpha: 1
+      Marker Scale: 0.20000000298023224
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree:
+        fingertip:
+          fingertip_new:
+            finger1_tip_center:
+              {}
+        fingertip_2:
+          fingertip_2_new:
+            finger2_tip_center:
+              {}
+        fingertip_3:
+          fingertip_3_new:
+            finger3_tip_center:
+              {}
+        thumb_fingertip:
+          thumb_fingertip_new:
+            thumb_tip_center:
+              {}
+        world:
+          cube:
+            {}
+          palm_lower:
+            camera_d405_link:
+              camera_d405_color_frame:
+                camera_d405_color_optical_frame:
+                  tag_44:
+                    {}
+              camera_d405_depth_frame:
+                camera_d405_depth_optical_frame:
+                  {}
+      Update Interval: 0
+      Value: false
+    - Alpha: 1
+      Class: rviz/Axes
+      Enabled: true
+      Length: 0.08
+      Name: Axes
+      Radius: 0.003
+      Reference Frame: <Fixed Frame>
+      Show Trail: false
+      Value: true
+    - Class: rviz/Marker
+      Enabled: true
+      Marker Topic: /visualization_marker
+      Name: 识别方块
+      Namespaces:
+        cube: true
+        edge_recovery_area: false
+        task_target_xy: false
+      Queue Size: 10
+      Value: true
+    - Class: rviz/Marker
+      Enabled: true
+      Marker Topic: /middle_thumb_trial/target_marker
+      Name: 目标、边缘恢复与方块 XY
+      Namespaces:
+        cube_xy: true
+        edge_recovery_area: true
+        task_target_xy: true
+      Queue Size: 20
+      Value: true
+    - Class: rviz/Image
+      Enabled: true
+      Image Topic: /camera_d405/color/image_raw
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Queue Size: 2
+      Transport Hint: raw
+      Unreliable: false
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Default Light: true
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+      Hide Inactive Objects: true
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+    - Class: rviz/Measure
+    - Class: rviz/SetInitialPose
+      Theta std deviation: 0.2617993950843811
+      Topic: /initialpose
+      X std deviation: 0.5
+      Y std deviation: 0.5
+    - Class: rviz/SetGoal
+      Topic: /move_base_simple/goal
+    - Class: rviz/PublishPoint
+      Single click: true
+      Topic: /clicked_point
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 0.50
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Field of View: 0.7853981852531433
+      Focal Point:
+        X: -0.065
+        Y: 0.040
+        Z: 0.100
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.90
+      Target Frame: <Fixed Frame>
+      Yaw: 4.09541654586792
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1376
+  Hide Left Dock: false
+  Hide Right Dock: true
+  Image:
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd0000000400000000000003da000004a2fc020000000bfb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb0000001e0054006f006f006c002000500072006f00700065007200740069006500730200000a00000004f000000185000000b0fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d000003c6000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb000000280020002d0020005400720061006a006500630074006f0072007900200053006c00690064006500720000000000ffffffff0000000000000000fb0000003c005400720061006a006500630074006f007200790020002d0020005400720061006a006500630074006f0072007900200053006c00690064006500720000000000ffffffff0000000000000000fb0000000a0049006d0061006700650100000409000000d60000001600ffffff000000010000015f000004a2fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000003d000004a2000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000009b80000005efc0100000002fb0000000800540069006d00650100000000000009b8000003bc00fffffffb0000000800540069006d00650100000000000004500000000000000000000005d8000004a200000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Selection:
+    collapsed: false
+  Time:
+    collapsed: false
+  Tool Properties:
+    collapsed: false
+  Views:
+    collapsed: true
+  Width: 2488
+  X: 2632
+  Y: 27

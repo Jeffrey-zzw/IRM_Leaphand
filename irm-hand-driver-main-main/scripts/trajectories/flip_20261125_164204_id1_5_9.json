@@ -1,0 +1,67 @@
+{
+  "source_session": "/home/irm/inhand_ws/logs/motor_sessions/20261125_164116_452081_49986",
+  "source_phase": "FLIP_OUT",
+  "source_action_elapsed_s": "48.147392",
+  "source_first_frame_elapsed_s": "48.155764",
+  "source_last_frame_elapsed_s": "51.815374",
+  "frame_count": 75,
+  "duration_s": "3.659610",
+  "motor_ids": [
+    1,
+    5,
+    9
+  ],
+  "source_speed_raw": 50,
+  "source_accel_raw": 40,
+  "initial_feedback": {
+    "1": {
+      "elapsed_s": "48.108600",
+      "position_ticks": "2549",
+      "position_deg": "44.033203",
+      "motor_internal_target_ticks": "2551",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "40"
+    },
+    "5": {
+      "elapsed_s": "48.111230",
+      "position_ticks": "2384",
+      "position_deg": "29.53125",
+      "motor_internal_target_ticks": "2401",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "40"
+    },
+    "9": {
+      "elapsed_s": "48.113877",
+      "position_ticks": "2434",
+      "position_deg": "33.925781",
+      "motor_internal_target_ticks": "2438",
+      "velocity_deg_s": "0.0",
+      "speed_raw": "50",
+      "accel_raw": "40"
+    }
+  },
+  "command_range_deg": {
+    "1": [
+      32.34375,
+      77.431641
+    ],
+    "5": [
+      31.992188,
+      80.244141
+    ],
+    "9": [
+      11.074219,
+      55.722656
+    ]
+  },
+  "original_peak_id5": {
+    "elapsed_s": "50.136134",
+    "host_target_deg": "79.453125",
+    "motor_internal_target_deg": "55.546875",
+    "position_deg": "53.876953",
+    "host_tracking_error_deg": "-25.576172"
+  },
+  "note": "Original broadcast targets and timestamps; feedback before first target is asynchronous; other motor targets are intentionally omitted."
+}

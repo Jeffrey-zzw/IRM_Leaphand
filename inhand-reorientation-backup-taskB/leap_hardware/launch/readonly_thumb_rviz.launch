@@ -1,0 +1,15 @@
+<!-- Read thumb feedback only; this launch never commands or enables motors. -->
+<launch>
+  <arg name="port" default="/dev/ttyACM0" />
+  <arg name="baudrate" default="1000000" />
+
+  <node pkg="leap_hardware" type="readonly_leap_position.py"
+        name="readonly_thumb_position" output="screen" required="true">
+    <param name="port" value="$(arg port)" />
+    <param name="baudrate" value="$(arg baudrate)" type="int" />
+    <rosparam param="motor_ids">[12, 13, 14, 15]</rosparam>
+    <remap from="/readonly_calibration/leap_position" to="/readonly_thumb/leap_position" />
+  </node>
+  <node pkg="leap_hardware" type="readonly_thumb_joint_state.py"
+        name="readonly_thumb_joint_state" output="screen" required="true" />
+</launch>

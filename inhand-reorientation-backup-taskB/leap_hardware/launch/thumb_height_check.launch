@@ -1,0 +1,31 @@
+<!-- Read positions only; neither source sends position, torque, or setting writes. -->
+<launch>
+  <arg name="source" default="readonly" doc="readonly: directly read IDs 12-15 with torque off; driver: use existing /leap_position" />
+  <arg name="port" default="/dev/ttyACM0" />
+  <arg name="baudrate" default="1000000" />
+  <arg name="height_limit_mm" default="auto" />
+  <arg name="rviz" default="true" />
+
+  <group ns="thumb_height_check">
+    <param name="robot_description" command="$(find xacro)/xacro --inorder $(find my_robot_description)/urdf/leaphand.urdf.xacro" />
+    <node if="$(eval arg('source') == 'readonly')" pkg="leap_hardware" type="readonly_leap_position.py"
+          name="readonly_position" output="screen" required="true">
+      <param name="port" value="$(arg port)" />
+      <param name="baudrate" value="$(arg baudrate)" type="int" />
+      <rosparam param="motor_ids">[12, 13, 14, 15]</rosparam>
+      <remap from="/readonly_calibration/leap_position" to="/thumb_height_check/readonly_position" />
+    </node>
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" output="screen">
+      <param name="tf_prefix" value="thumb_height_check" />
+      <remap from="joint_states" to="/thumb_height_check/joint_states" />
+    </node>
+    <node pkg="leap_hardware" type="thumb_height_check.py" name="diagnostic" output="screen" required="true">
+      <param name="source" value="$(arg source)" />
+      <param name="height_limit_mm" value="$(arg height_limit_mm)" />
+    </node>
+  </group>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="thumb_height_world_anchor"
+        args="0 0 0 0 0 0 world thumb_height_check/world" />
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="thumb_height_rviz"
+        args="-d $(find my_robot_description)/rviz/thumb_height_check.rviz" />
+</launch>

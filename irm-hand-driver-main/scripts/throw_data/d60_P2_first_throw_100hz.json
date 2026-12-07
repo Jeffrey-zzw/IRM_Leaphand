@@ -1,0 +1,10 @@
+{
+  "description": "仿真轨迹的第一次拨球及接球目标",
+  "source_trace": "/home/wang-wenbo/leap_hand_mujoco/results/cycle_thumb_late/traces/d60_P2_dt0.25ms.npz",
+  "source_sha256": "f55c4bda64d0027710fcbfa909dfd256b3b599311bee1d9469830fc0b9ab2552",
+  "csv_sha256": "1c2a5fcdbb022d8de3a942f83efcfa123e64530e80a8506bf8c8ad06cae9421c",
+  "sample_period_s": 0.01,
+  "duration_s": 1.2,
+  "frames": 121,
+  "note": "仿真目标角，单位 rad；不是实机编码器位置，也不包含多次循环控制。"
+}

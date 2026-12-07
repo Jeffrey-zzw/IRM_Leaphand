@@ -1,0 +1,11 @@
+# 逐字对话涉及个人信息，保留在本机，不发布到公开仓库。
+/irm-hand-driver-main-main/项目对话记录备份/
+
+# 本地凭据、环境和运行产物。
+.env
+.env.*
+!.env.example
+**/__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

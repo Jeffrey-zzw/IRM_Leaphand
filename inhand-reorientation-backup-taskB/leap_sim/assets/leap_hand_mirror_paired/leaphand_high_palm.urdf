@@ -1,0 +1,789 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="leap_hand">
+  
+  
+  
+  
+  <link name="palm_lower">
+    <visual>
+      <origin rpy="-0 -0 -0" xyz="-0.0200952496528625 -0.0257577561348995 -0.0347224035784602" />
+      <geometry>
+        <mesh filename="palm_lower.stl" />
+      </geometry>
+      <material name="palm_lower_material">
+        <color rgba="0.60392156862745094426 0.14901960784313725283 0.14901960784313725283 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-0 -0 -0" xyz="-0.0200952496528625 -0.0257577561348995 -0.0347224035784602" />
+      <geometry>
+        <mesh filename="palm_lower.stl" />
+      </geometry>
+    </collision>
+    
+    
+    <visual>
+      <origin xyz="-0.0395952496528625 0.0327577561348995 -0.051" rpy="-0 -0 -0" />
+      <geometry>
+        <box size="0.035 0.115 0.025" />
+      </geometry>
+      <material name="palm_lower_material">
+        <color rgba="0.60392156862745094426 0.14901960784313725283 0.14901960784313725283 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0395952496528625 0.0327577561348995 -0.051" rpy="-0 -0 -0" />
+      <geometry>
+        <box size="0.035 0.115 0.025" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0759524965286254 0.0585775613489947 -0.051" rpy="-0 -0 -0" />
+      <geometry>
+        <box size="0.04 0.063 0.025" />
+      </geometry>
+      <material name="palm_lower_material">
+        <color rgba="0.60392156862745094426 0.14901960784313725283 0.14901960784313725283 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0759524965286254 0.0585775613489947 -0.051" rpy="-0 -0 -0" />
+      <geometry>
+        <box size="0.04 0.063 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.237" />
+      <inertia ixx="0.000354094" ixy="1.193e-06" ixz="-2.445e-06" iyy="0.000260915" iyz="2.905e-06" izz="0.000529257" />
+    </inertial>
+  </link>
+  <link name="mcp_joint">
+    <visual>
+      <origin rpy="-1.6375789613221e-15 -1.0210473302491e-30 -1.7177968783328e-31" xyz="0.0084069022611745 -0.007766243859717 0.0146573549850329" />
+      <geometry>
+        <mesh filename="mcp_joint.stl" />
+      </geometry>
+      <material name="mcp_joint_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-1.6375789613221e-15 -1.0210473302491e-30 -1.7177968783328e-31" xyz="0.0084069022611745 -0.007766243859717 0.0146573549850329" />
+      <geometry>
+        <mesh filename="mcp_joint.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.044" />
+      <inertia ixx="1.1499e-05" ixy="-3.049e-06" ixz="1.21e-07" iyy="7.796e-06" iyz="-1.12e-07" izz="1.4759e-05" />
+    </inertial>
+  </link>
+  <link name="pip">
+    <visual>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="0.00964336309227133 -0.00029999999999999 0.000784034010417376" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+      <material name="pip_material">
+        <color rgba="0.74901960784313725839 0.74901960784313725839 0.74901960784313725839 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="0.00964336309227133 -0.00029999999999999 0.000784034010417376" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.032" />
+      <inertia ixx="4.798e-06" ixy="-1.2e-08" ixz="4e-09" iyy="2.862e-06" iyz="-1.1e-08" izz="4.234e-06" />
+    </inertial>
+  </link>
+  <link name="dip">
+    <visual>
+      <origin rpy="3.14159265358979 4.50751112421644e-32 -4.43954810539236e-32" xyz="0.021133352895225 0.00843211914670488 0.00978508816209524" />
+      <geometry>
+        <mesh filename="dip.stl" />
+      </geometry>
+      <material name="dip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="3.14159265358979 4.50751112421644e-32 -4.43954810539236e-32" xyz="0.021133352895225 0.00843211914670488 0.00978508816209524" />
+      <geometry>
+        <mesh filename="dip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.037" />
+      <inertia ixx="5.542e-06" ixy="6.07e-07" ixz="-1.7e-08" iyy="5.727e-06" iyz="2.3e-08" izz="6.682e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip">
+    <visual>
+      <origin rpy="-3.14159265358979 1.19931179700617e-33 -4.43954810539236e-32" xyz="0.0132864241085335 0.00611423838654199 0.0144999999999995" />
+      <geometry>
+        <mesh filename="fingertip_base.stl" />
+      </geometry>
+      <material name="fingertip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-3.14159265358979 1.19931179700617e-33 -4.43954810539236e-32" xyz="0.0132864241085335 0.00611423838654199 0.0144999999999995" />
+      <geometry>
+        <mesh filename="fingertip_base.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.016" />
+      <inertia ixx="3.368e-06" ixy="-1.15e-07" ixz="0" iyy="1.556e-06" iyz="0" izz="2.863e-06" />
+    </inertial>
+  </link>
+  <joint name="0" type="revolute">
+    <origin rpy="1.5707963267949 -1.00652126607963e-15 -1.57079632679489" xyz="-0.0122 -0.0381 0.0145" />
+    <parent link="mcp_joint" />
+    <child link="pip" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.047" upper="1.047" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="1" type="revolute">
+    <origin rpy="-1.5707963267949 1.57079632679489 -0" xyz="-0.00709524965286255 -0.0230577561348995 -0.0187224035784602" />
+    <parent link="palm_lower" />
+    <child link="mcp_joint" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.23" upper="0.314" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="2" type="revolute">
+    <origin rpy="-1.5707963267949 -1.5707963267949 -0" xyz="0.015 -0.0142999999999999 -0.0129999999999998" />
+    <parent link="pip" />
+    <child link="dip" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.885" upper="0.506" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="3" type="revolute">
+    <origin rpy="-4.59350294251137e-17 -2.87300719144638e-16 -4.43954810539236e-32" xyz="-4.08805824955727e-09 0.0361000042103674 0.000200000000000079" />
+    <parent link="dip" />
+    <child link="fingertip" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.042" upper="0.366" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <link name="mcp_joint_2">
+    <visual>
+      <origin rpy="-1.6375789613221e-15 -1.0076465469034e-30 -2.12093001314199e-61" xyz="0.0084069022611745 -0.007766243859717 0.0146573549850329" />
+      <geometry>
+        <mesh filename="mcp_joint.stl" />
+      </geometry>
+      <material name="mcp_joint_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-1.6375789613221e-15 -1.0076465469034e-30 -2.12093001314199e-61" xyz="0.0084069022611745 -0.007766243859717 0.0146573549850329" />
+      <geometry>
+        <mesh filename="mcp_joint.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.044" />
+      <inertia ixx="1.1499e-05" ixy="-3.049e-06" ixz="1.21e-07" iyy="7.796e-06" iyz="-1.12e-07" izz="1.4759e-05" />
+    </inertial>
+  </link>
+  <link name="pip_2">
+    <visual>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="0.00964336309227133 -0.000299999999999995 0.000784034010417376" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+      <material name="pip_material">
+        <color rgba="0.74901960784313725839 0.74901960784313725839 0.74901960784313725839 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="0.00964336309227133 -0.000299999999999995 0.000784034010417376" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.032" />
+      <inertia ixx="4.798e-06" ixy="-1.2e-08" ixz="4e-09" iyy="2.862e-06" iyz="-1.1e-08" izz="4.234e-06" />
+    </inertial>
+  </link>
+  <link name="dip_2">
+    <visual>
+      <origin rpy="3.14159265358979 2.1146933785272e-32 -1.44081832165119e-31" xyz="0.021133352895225 0.00843211914670487 0.00978508816209524" />
+      <geometry>
+        <mesh filename="dip.stl" />
+      </geometry>
+      <material name="dip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="3.14159265358979 2.1146933785272e-32 -1.44081832165119e-31" xyz="0.021133352895225 0.00843211914670487 0.00978508816209524" />
+      <geometry>
+        <mesh filename="dip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.037" />
+      <inertia ixx="5.542e-06" ixy="6.07e-07" ixz="-1.7e-08" iyy="5.727e-06" iyz="2.3e-08" izz="6.682e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip_2">
+    <visual>
+      <origin rpy="-3.14159265358979 -4.31795978828359e-33 -1.44081832165119e-31" xyz="0.0132864241085335 0.006114238386542 0.0144999999999995" />
+      <geometry>
+        <mesh filename="fingertip_base.stl" />
+      </geometry>
+      <material name="fingertip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-3.14159265358979 -4.31795978828359e-33 -1.44081832165119e-31" xyz="0.0132864241085335 0.006114238386542 0.0144999999999995" />
+      <geometry>
+        <mesh filename="fingertip_base.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.016" />
+      <inertia ixx="3.368e-06" ixy="-1.15e-07" ixz="0" iyy="1.556e-06" iyz="0" izz="2.863e-06" />
+    </inertial>
+  </link>
+  <joint name="4" type="revolute">
+    <origin rpy="1.5707963267949 -1.00652127600579e-15 -1.57079632679489" xyz="-0.0122 -0.0381 0.0145" />
+    <parent link="mcp_joint_2" />
+    <child link="pip_2" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.047" upper="1.047" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="5" type="revolute">
+    <origin rpy="-1.5707963267949 1.5707963267949 -0" xyz="-0.00709524965286254 0.0223922438651005 -0.0187224035784602" />
+    <parent link="palm_lower" />
+    <child link="mcp_joint_2" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.23" upper="0.314" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="6" type="revolute">
+    <origin rpy="-1.5707963267949 -1.5707963267949 -0" xyz="0.015 -0.0143 -0.013" />
+    <parent link="pip_2" />
+    <child link="dip_2" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.885" upper="0.506" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="7" type="revolute">
+    <origin rpy="-4.59350294251137e-17 -2.87300719144638e-16 -1.44081832165119e-31" xyz="1.00613961606655e-16 0.0360999999999999 0.000200000000000079" />
+    <parent link="dip_2" />
+    <child link="fingertip_2" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.042" upper="0.366" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <link name="mcp_joint_3">
+    <visual>
+      <origin rpy="-1.6375789613221e-15 -1.00595049886326e-30 -5.72964158455204e-32" xyz="0.0084069022611745 -0.007766243859717 0.0146573549850329" />
+      <geometry>
+        <mesh filename="mcp_joint.stl" />
+      </geometry>
+      <material name="mcp_joint_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-1.6375789613221e-15 -1.00595049886326e-30 -5.72964158455204e-32" xyz="0.0084069022611745 -0.007766243859717 0.0146573549850329" />
+      <geometry>
+        <mesh filename="mcp_joint.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.044" />
+      <inertia ixx="1.1499e-05" ixy="-3.049e-06" ixz="1.21e-07" iyy="7.796e-06" iyz="-1.12e-07" izz="1.4759e-05" />
+    </inertial>
+  </link>
+  <link name="pip_3">
+    <visual>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="0.00964336309227133 -0.000299999999999981 0.000784034010417376" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+      <material name="pip_material">
+        <color rgba="0.74901960784313725839 0.74901960784313725839 0.74901960784313725839 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="0.00964336309227133 -0.000299999999999981 0.000784034010417376" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.032" />
+      <inertia ixx="4.798e-06" ixy="-1.2e-08" ixz="4e-09" iyy="2.862e-06" iyz="-1.1e-08" izz="4.234e-06" />
+    </inertial>
+  </link>
+  <link name="dip_3">
+    <visual>
+      <origin rpy="3.14159265358979 -1.40956511139191e-33 -1.5565411607615e-32" xyz="0.021133352895225 0.00843211914670487 0.00978508816209524" />
+      <geometry>
+        <mesh filename="dip.stl" />
+      </geometry>
+      <material name="dip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="3.14159265358979 -1.40956511139191e-33 -1.5565411607615e-32" xyz="0.021133352895225 0.00843211914670487 0.00978508816209524" />
+      <geometry>
+        <mesh filename="dip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.037" />
+      <inertia ixx="5.542e-06" ixy="6.07e-07" ixz="-1.7e-08" iyy="5.727e-06" iyz="2.3e-08" izz="6.682e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip_3">
+    <visual>
+      <origin rpy="-3.14159265358979 8.61707169505754e-33 -1.5565411607615e-32" xyz="0.0132864241085335 0.00611423838654199 0.0144999999999995" />
+      <geometry>
+        <mesh filename="fingertip_base.stl" />
+      </geometry>
+      <material name="fingertip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-3.14159265358979 8.61707169505754e-33 -1.5565411607615e-32" xyz="0.0132864241085335 0.00611423838654199 0.0144999999999995" />
+      <geometry>
+        <mesh filename="fingertip_base.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.016" />
+      <inertia ixx="3.368e-06" ixy="-1.15e-07" ixz="0" iyy="1.556e-06" iyz="0" izz="2.863e-06" />
+    </inertial>
+  </link>
+  <joint name="8" type="revolute">
+    <origin rpy="1.5707963267949 -1.00652126607964e-15 -1.57079632679489" xyz="-0.0122 -0.0381 0.0145" />
+    <parent link="mcp_joint_3" />
+    <child link="pip_3" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.047" upper="1.047" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="9" type="revolute">
+    <origin rpy="-1.5707963267949 1.57079632679489 -0" xyz="-0.00709524544263984 0.0678422438651005 -0.0187224076664029" />
+    <parent link="palm_lower" />
+    <child link="mcp_joint_3" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.23" upper="0.314" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="10" type="revolute">
+    <origin rpy="-1.5707963267949 -1.5707963267949 -0" xyz="0.015 -0.0143 -0.013" />
+    <parent link="pip_3" />
+    <child link="dip_3" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.885" upper="0.506" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="11" type="revolute">
+    <origin rpy="-4.59350294251137e-17 -2.87300719144638e-16 -1.5565411607615e-32" xyz="9.71445146547012e-17 0.0360999999999999 0.000200000000000075" />
+    <parent link="dip_3" />
+    <child link="fingertip_3" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.042" upper="0.366" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <link name="pip_4">
+    <visual>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="-0.00535663690772867 -0.0003 0.000784034010417378" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+      <material name="pip_material">
+        <color rgba="0.74901960784313725839 0.74901960784313725839 0.74901960784313725839 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267949 -1.5707963267949 -0" xyz="-0.00535663690772867 -0.0003 0.000784034010417378" />
+      <geometry>
+        <mesh filename="pip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.032" />
+      <inertia ixx="4.798e-06" ixy="-1.2e-08" ixz="4e-09" iyy="2.862e-06" iyz="-1.1e-08" izz="4.234e-06" />
+    </inertial>
+  </link>
+  <link name="thumb_pip">
+    <visual>
+      <origin rpy="-1.5707963267949 1.60501984433002e-46 3.92049962505252e-59" xyz="0.0119619207706112 5.30825383648903e-16 -0.0158526489566642" />
+      <geometry>
+        <mesh filename="thumb_pip.stl" />
+      </geometry>
+      <material name="thumb_pip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-1.5707963267949 1.60501984433002e-46 3.92049962505252e-59" xyz="0.0119619207706112 5.30825383648903e-16 -0.0158526489566642" />
+      <geometry>
+        <mesh filename="thumb_pip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="5.93e-07" ixy="0" ixz="0" iyy="5.49e-07" iyz="0" izz="2.24e-07" />
+    </inertial>
+  </link>
+  <link name="thumb_dip">
+    <visual>
+      <origin rpy="-1.94289029309401e-16 3.27515792264422e-15 -1.11237585296574e-46" xyz="0.0439687157072392 -0.0579529529737092 -0.00862867644936948" />
+      <geometry>
+        <mesh filename="thumb_dip.stl" />
+      </geometry>
+      <material name="thumb_dip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-1.94289029309401e-16 3.27515792264422e-15 -1.11237585296574e-46" xyz="0.0439687157072392 -0.0579529529737092 -0.00862867644936948" />
+      <geometry>
+        <mesh filename="thumb_dip.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.038" />
+      <inertia ixx="8.474e-06" ixy="-2.41e-07" ixz="2.6e-08" iyy="3.841e-06" iyz="-2.5e-08" izz="7.679e-06" />
+    </inertial>
+  </link>
+  <link name="thumb_fingertip">
+    <visual>
+      <origin rpy="-4.37905770101564e-47 -3.33066907387547e-16 -1.20424086777919e-46" xyz="0.0625595384626674 -0.078459682911397 0.0489929118073322" />
+      <geometry>
+        <mesh filename="thumb_fingertip_base.stl" />
+      </geometry>
+      <material name="thumb_fingertip_material">
+        <color rgba="0.60392156862745094426 0.14901960784313725283 0.14901960784313725283 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="-4.37905770101564e-47 -3.33066907387547e-16 -1.20424086777919e-46" xyz="0.0625595384626674 -0.078459682911397 0.0489929118073322" />
+      <geometry>
+        <mesh filename="thumb_fingertip_base.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.049" />
+      <inertia ixx="2.0372e-05" ixy="4.89e-07" ixz="-3e-08" iyy="4.336e-06" iyz="9.7e-08" izz="1.9845e-05" />
+    </inertial>
+  </link>
+  <joint name="12" type="revolute">
+    <origin rpy="8.23817664649394e-17 1.5707963267949 -0" xyz="-0.0693952496528625 0.00124224386510053 -0.0216224035784602" />
+    <parent link="palm_lower" />
+    <child link="pip_4" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.094" upper="0.349" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="13" type="revolute">
+    <origin rpy="-1.5707963267949 -1.5707963267949 -0" xyz="-2.77555756156289e-17 -0.0143 -0.013" />
+    <parent link="pip_4" />
+    <child link="thumb_pip" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-2.443" upper="0.47" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="14" type="revolute">
+    <origin rpy="1.5707963267949 1.60501984433001e-46 1.97215226305166e-31" xyz="0 -0.0145 -0.0170000000000001" />
+    <parent link="thumb_pip" />
+    <child link="thumb_dip" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.9" upper="1.2" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="15" type="revolute">
+    <origin rpy="-1.50639584914918e-44 5.42341872339353e-31 -3.14159265358979" xyz="-1.2490009027033e-16 -0.0465999999999999 0.000199999999999977" />
+    <parent link="thumb_dip" />
+    <child link="thumb_fingertip" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.95" lower="-1.88" upper="1.34" velocity="8.48" />
+    <joint_properties friction="0.0" />
+  </joint>
+  
+  <link name="fingertip_new_root">
+    <visual>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom.stl" />
+      </geometry>
+      <material name="fingertip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+
+    
+    
+
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_root.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1e-06" ixy="0" ixz="0" iyy="1e-06" iyz="0" izz="1e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip_new_tip">
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_tip.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="2e-06" ixy="0" ixz="0" iyy="2e-06" iyz="0" izz="2e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip_2_new_root">
+    <visual>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom.stl" />
+      </geometry>
+      <material name="fingertip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+
+    
+    
+
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_root.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1e-06" ixy="0" ixz="0" iyy="1e-06" iyz="0" izz="1e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip_2_new_tip">
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_tip.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="2e-06" ixy="0" ixz="0" iyy="2e-06" iyz="0" izz="2e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip_3_new_root">
+    <visual>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom.stl" />
+      </geometry>
+      <material name="fingertip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+
+    
+    
+
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_root.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1e-06" ixy="0" ixz="0" iyy="1e-06" iyz="0" izz="1e-06" />
+    </inertial>
+  </link>
+  <link name="fingertip_3_new_tip">
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_tip.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="2e-06" ixy="0" ixz="0" iyy="2e-06" iyz="0" izz="2e-06" />
+    </inertial>
+  </link>
+  <link name="thumb_fingertip_new_root">
+    <visual>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom.stl" />
+      </geometry>
+      <material name="fingertip_material">
+        <color rgba="0.86666666666666669627 0.86666666666666669627 0.050980392156862744391 1.0" />
+      </material>
+    </visual>
+
+    
+    
+
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_root.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1e-06" ixy="0" ixz="0" iyy="1e-06" iyz="0" izz="1e-06" />
+    </inertial>
+  </link>
+  <link name="thumb_fingertip_new_tip">
+    
+    <collision>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="fingertip_custom_tip.stl" />
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin rpy="-0 0 -0" xyz="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="2e-06" ixy="0" ixz="0" iyy="2e-06" iyz="0" izz="2e-06" />
+    </inertial>
+  </link>
+  
+  <joint name="finger1_tipbase2root" type="fixed">
+    <origin rpy="-0 1.5707963267949 -3.14159265358979" xyz="0 0.017 0.0145" />
+    <parent link="fingertip" />
+    <child link="fingertip_new_root" />
+  </joint>
+  <joint name="finger2_tipbase2root" type="fixed">
+    <origin rpy="-0 1.5707963267949 -3.14159265358979" xyz="0 0.017 0.0145" />
+    <parent link="fingertip_2" />
+    <child link="fingertip_2_new_root" />
+  </joint>
+  <joint name="finger3_tipbase2root" type="fixed">
+    <origin rpy="-0 1.5707963267949 -3.14159265358979" xyz="0 0.017 0.0145" />
+    <parent link="fingertip_3" />
+    <child link="fingertip_3_new_root" />
+  </joint>
+  <joint name="thumb_tipbase2root" type="fixed">
+    <origin rpy="-0 1.5707963267949 -3.14159265358979" xyz="0 0.03 -0.0145" />
+    <parent link="thumb_fingertip" />
+    <child link="thumb_fingertip_new_root" />
+  </joint>
+  
+  <joint name="finger1_tiproot2tip" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 0 0" />
+    <parent link="fingertip_new_root" />
+    <child link="fingertip_new_tip" />
+  </joint>
+  <joint name="finger2_tiproot2tip" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 0 0" />
+    <parent link="fingertip_2_new_root" />
+    <child link="fingertip_2_new_tip" />
+  </joint>
+  <joint name="finger3_tiproot2tip" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 0 0" />
+    <parent link="fingertip_3_new_root" />
+    <child link="fingertip_3_new_tip" />
+  </joint>
+  <joint name="thumb_tiproot2tip" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 0 0" />
+    <parent link="thumb_fingertip_new_root" />
+    <child link="thumb_fingertip_new_tip" />
+  </joint>
+  
+  <link name="finger1_tip_center" />
+  <link name="finger2_tip_center" />
+  <link name="finger3_tip_center" />
+  <link name="thumb_tip_center" />
+  <joint name="finger1_tip2center" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 -0.04 0" />
+    <parent link="fingertip_new_tip" />
+    <child link="finger1_tip_center" />
+  </joint>
+  <joint name="finger2_tip2center" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 -0.04 0" />
+    <parent link="fingertip_2_new_tip" />
+    <child link="finger2_tip_center" />
+  </joint>
+  <joint name="finger3_tip2center" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 -0.04 0" />
+    <parent link="fingertip_3_new_tip" />
+    <child link="finger3_tip_center" />
+  </joint>
+  <joint name="thumb_tip2center" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 -0.04 0" />
+    <parent link="thumb_fingertip_new_tip" />
+    <child link="thumb_tip_center" />
+  </joint>
+  
+  <link name="world" />
+  <joint name="world2hand" type="fixed">
+    <origin rpy="-0 0 -0" xyz="0 0 0" />
+    <parent link="world" />
+    <child link="palm_lower" />
+  </joint>
+</robot>

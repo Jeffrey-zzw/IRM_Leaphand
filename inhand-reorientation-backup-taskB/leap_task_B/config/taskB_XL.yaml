@@ -1,0 +1,101 @@
+tolerance:
+  xy: 0.0075 # the tolerance for xy in meter (default: 0.02)
+  yaw: 0.2 # the tolerance for yaw in rad  (default: 0.25[rad] or 15[deg])
+
+time_budget: 10000.0 # the time budget for the task (default: 30.0)
+face_sequence_length: 10 # the face sequence length for the task (default: 10)
+
+control:
+  action_scale: 0.04167 # action scale for rl policy (default: 1/24)
+  smooth_move_time: 0.5 # time for hand to move from A to B smoothly (default: 0.8)
+  reset_cube_z: 0.089 # 双指复位规划使用的方块中心 world Z，单位：米
+  rl_cube_length: 0.05 # the imagined cube length for rl policy
+  model_based_cube_length: 0.025 # the imagined cube length for model-based policy
+  flip_fingertip_radius: 0.015 # enable loose grasp for flipping
+  rot_fingertip_radius: 0.01 # enable hard grasp for rotating
+  enable_stop_after_every_flip: False # enable stop after every flip
+  control_stop_duration: 1.0 # the duration for stopping after every flip
+  flip_stop_detect_threshold: 0.01 # the threshold for detecting stop after flip
+
+reset_options:
+  allow_reset: True  # for experiment, will disable reset if set to True
+  forced_reset: False # forced reset before rot and flip (default: False)
+  max_reset_times: 1 # max reset times before rot and flip (default: 2)
+
+anomaly_detection:
+  period: 0.2 # the period for anomaly detection (default: 0.2)
+  rot_tilt_angle_thresh: 0.5 # the tilt angle threshold for rot anomaly detection (default: 0.5)
+  flip_x_lower_bound: -0.05 # the minimum object center x for flipping
+  flip_y_upper_bound: 0.05 # the maximum object center y for flipping
+  max_rot_time: 8.0 # the maximum time for rotating (default: 8.0)
+  max_flip_time: 10.0 # the maximum time for flipping (default: 10.0)
+  max_wait_time: 2.0 # the maximum time for waiting (default: 2.0)
+
+# object_center_pos: [-0.0592509, 0.02004605, 0.08418902] # the object center position in the world frame (default: [-0.0592509, 0.03504605, 0.08918902])
+# 旋转复位目标引用此值；修改这里即可同时调整检查位置和旋转复位位置。
+object_center_pos: &check_target [-0.06109628, 0.02556739, 0.09086314]
+
+reset_object_pos:
+  # rot: [-0.055, 0.02504605, 0.08418902] # this will make ROT_CCW unrobust
+  # 原旋转复位目标: [-0.05, 0.045, 0.08418902] # this will make ROT_CCW unrobust
+  rot: *check_target  # 与 object_center_pos 共用 XY
+  flip: *check_target  # 与检查位置和旋转复位目标共用 XY
+
+leap_canonical_pose:
+  - 0.74250548
+  - -1.12588324
+  - 1.27479686
+  - 0.93732102
+  - 0.33139858
+  - 1.7610687
+  - 1.24565105
+  - 1.21650539
+  - 0.32986467
+  - 0.10283528
+  - 1.20423354
+  - 1.03856357
+  - 0.81613652
+  - 1.34689365
+  - 0.8636898
+  - 1.17355378
+
+leap_canonical_pose_v2:
+  - 0.81613652
+  - -1.34689365
+  - 0.8636898
+  - 1.17355378
+  - 0.08139858
+  - 1.7610687
+  - 1.14565105
+  - 1.41650539
+  - 0.32986467
+  - 0.
+  - 1.20423354
+  - 1.03856357
+  - 0.81613652
+  - 1.34689365
+  - 0.8636898
+  - 1.17355378
+
+reset_via_hand_pos:
+  # thumb & finger3 points up
+  finger_up_pos: [
+    -0.34508689, 0.15192281, -0.41258202, 0.15805872,
+    1.27939877, 1.57545698, 0.19180612, 0.01539837,
+    -0.34508689, 0.1733986, -0.42025195, 0.18106826,
+    1.10759299, -0.02755298, 0.15345682, 0.11970909
+  ]
+  # thumb & finger3 reach out behind the cube
+  finger_reach_out_pos: [
+    -0.34508689, 0.15959273, -0.41258202, 0.15499075,
+    # 0.240893692, 2.00343740, 1.68130140, 0.981806145,
+    0.240893692, 2.13, 1.68130140, 0.88,
+    -0.34508689, 0.1733986, -0.42025195, 0.18106826,
+    1.35149567, 1.31774794, 0.796194688, 1.02322371
+  ]
+  finger_back_pos: [
+    -0.34508689, 0.17646657, -0.41258202, 0.15499075,
+    -0.18095103, 1.64602029, 1.79635029, 1.11986481,
+    -0.34508689, 0.1733986, -0.42025195, 0.18106826,
+    1.02629177, 0.65353452, 1.34229173, 0.95419488
+  ]

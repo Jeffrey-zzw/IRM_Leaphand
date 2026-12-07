@@ -1,0 +1,13 @@
+/ROS2_package/build/
+/ROS2_package/install/
+/ROS2_package/log/
+/log/
+/logs/
+/项目对话记录_*/
+/.environment-install-backup/
+/.vscode/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]

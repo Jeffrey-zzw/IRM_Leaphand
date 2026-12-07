@@ -1,0 +1,26 @@
+# 2026-11-23 ID 0 手眼标定，20 组样本，组内位置 RMS 4.42 mm。
+# 7 组新姿态相对原标签安装位置验证 RMS 6.20 mm；仍需核对实物坐标。
+# 来源: /home/irm/inhand_ws/calibration_checks/candidate_id0_20samples_NOT_APPLIED_20261123_123929_500084.yaml
+parameters:
+  eye_on_hand: false
+  freehand_robot_movement: true
+  move_group: manipulator
+  move_group_namespace: /
+  namespace: /my_leap_hand_e2h_calib_eye_on_base/
+  robot_base_frame: palm_lower
+  robot_effector_frame: fingertip_3
+  tracking_base_frame: camera_d405_link
+  tracking_marker_frame: tag_0
+transformation:
+  qw: 0.021593989778
+  qx: 0.706776980104
+  qy: -0.021593989778
+  qz: 0.706776980104
+  # old config
+  # x: -0.025428945142752672 # -0.037428945142752672
+  # y: -0.03552385907540547 # -0.03952385907540547
+  # z: -0.44671903199149476 # -0.33871903199149476
+  # new config
+  x: -0.052929
+  y: -0.040524
+  z: -0.40919

@@ -1,0 +1,22 @@
+<!-- Preview only; run through readonly_hand_preview_session.py for an isolated ROS master. -->
+<launch>
+  <arg name="port" default="/dev/ttyACM0" />
+  <arg name="baudrate" default="1000000" />
+  <arg name="frequency" default="5.0" />
+  <arg name="show_rviz" default="true" />
+  <arg name="preview_file" default="$(find leap_hardware)/config/readonly_direction_preview_20261128.json" />
+
+  <include file="$(find my_robot_description)/launch/load_leaphand.launch" />
+  <node pkg="leap_hardware" type="readonly_hand_preview.py" name="readonly_hand_preview"
+        output="screen" required="true">
+    <param name="port" value="$(arg port)" />
+    <param name="baudrate" type="int" value="$(arg baudrate)" />
+    <param name="frequency" type="double" value="$(arg frequency)" />
+    <param name="preview_file" value="$(arg preview_file)" />
+  </node>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="readonly_hand_state_publisher" required="true">
+    <remap from="joint_states" to="/readonly_hand/joint_states" />
+  </node>
+  <node if="$(arg show_rviz)" pkg="rviz" type="rviz" name="readonly_hand_rviz" required="true"
+        args="-d $(find my_robot_description)/rviz/readonly_full_hand.rviz" />
+</launch>

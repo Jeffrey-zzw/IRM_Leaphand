@@ -1,0 +1,8 @@
+/ROS2_package/build/
+/ROS2_package/install/
+/ROS2_package/log/
+/log/
+/.environment-install-backup/
+/.vscode/
+__pycache__/
+*.py[cod]

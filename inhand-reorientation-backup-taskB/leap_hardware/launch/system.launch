@@ -1,0 +1,43 @@
+<!-- 
+    This launch file brings up Leap Hand and Realsense Hardware
+    according to the parameters
+ -->
+<launch>
+
+    <!-- By default, we launch Leap Hand -->
+    <arg name="start_hand" default="true" />
+    <arg name="free_move" default="false" />
+    <arg name="port" default="/dev/ttyACM0" />
+    <arg name="baudrate" default="1000000" />
+
+    <!-- By default, we launch single camera D405 -->
+    <arg name="use_single_camera" default="true" />
+    <arg name="camera_serial" default="130322273850" />
+    <arg name="show_task_targets" default="true" />
+
+    <!-- Leap Hand -->
+    <group if="$(arg start_hand)">
+        <include file="$(find leap_hardware)/launch/leap_bringup.launch">
+            <arg name="free_move" value="$(arg free_move)" />
+            <arg name="port" value="$(arg port)" />
+            <arg name="baudrate" value="$(arg baudrate)" />
+            <arg name="enable_visualization" value="true" />
+            <arg name="use_rviz" value="true" />
+            <arg name="publish_joint_state" value="false" />
+        </include>
+    </group>
+
+    <!-- Realsense -->
+    <include file="$(find leap_hardware)/launch/single_camera.launch"
+        if="$(arg use_single_camera)">
+        <arg name="camera_0_serial_no" value="$(arg camera_serial)" />
+    </include>
+
+    <include file="$(find leap_hardware)/launch/double_camera.launch"
+        unless="$(arg use_single_camera)" />
+
+    <node if="$(arg show_task_targets)" name="task_target_markers"
+        pkg="leap_hardware" type="task_target_markers.py" output="screen" />
+
+
+</launch>

@@ -1,0 +1,275 @@
+{
+  "description": "Previously recorded ID 0 fourth-finger poses. No additional software joint-angle limits; recorded endpoints do not establish collision-free transitions. Only motor positions are reused, never old camera samples.",
+  "motor_ids": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "poses": [
+    {
+      "ticks": [
+        2171,
+        1850,
+        2757,
+        2227
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 1,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        1239,
+        2850,
+        1657,
+        2133
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 24,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        3106,
+        2207,
+        1700,
+        2961
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 7,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        3135,
+        2722,
+        2678,
+        2209
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 22,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        1647,
+        2216,
+        1840,
+        2968
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 8,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        2190,
+        2950,
+        1785,
+        1926
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 20,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        1417,
+        2551,
+        2438,
+        1891
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 4,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        2929,
+        2079,
+        2601,
+        1909
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 18,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        2071,
+        1851,
+        1763,
+        2583
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 13,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        3127,
+        2223,
+        2246,
+        2401
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 17,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        2132,
+        2560,
+        1777,
+        2720
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 15,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        1800,
+        1873,
+        2186,
+        2583
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 12,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        2953,
+        2533,
+        2546,
+        1889
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 3,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        3086,
+        1838,
+        1820,
+        2774
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 16,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        2136,
+        1840,
+        1973,
+        2945
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 6,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        2043,
+        1842,
+        3035,
+        1948
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 5,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        3102,
+        2153,
+        2642,
+        2446
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 21,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        1224,
+        2760,
+        2322,
+        2133
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 23,
+      "group": "fit"
+    },
+    {
+      "ticks": [
+        3047,
+        2414,
+        2098,
+        2673
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 27,
+      "group": "validation"
+    },
+    {
+      "ticks": [
+        2198,
+        1849,
+        2609,
+        1912
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 19,
+      "group": "validation"
+    },
+    {
+      "ticks": [
+        3112,
+        2086,
+        1665,
+        2591
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 11,
+      "group": "validation"
+    },
+    {
+      "ticks": [
+        2078,
+        2832,
+        2073,
+        1888
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 2,
+      "group": "validation"
+    },
+    {
+      "ticks": [
+        3129,
+        2527,
+        2351,
+        2512
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 25,
+      "group": "validation"
+    },
+    {
+      "ticks": [
+        2072,
+        1852,
+        1773,
+        2818
+      ],
+      "source": "autosave_20261123_122907_515559_5c90782e.json",
+      "source_sample": 26,
+      "group": "validation"
+    }
+  ]
+}

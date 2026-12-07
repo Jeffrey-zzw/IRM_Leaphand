@@ -1,0 +1,19 @@
+<!-- Camera and AprilTag diagnostics only; this launch file does not start the hand. -->
+<launch>
+  <arg name="camera_serial" default="130322273850" />
+  <arg name="camera_name" default="camera_d405" />
+  <arg name="tags_file" default="$(find leap_hardware)/config/tags.yaml" />
+
+  <include file="$(find realsense2_camera)/launch/rs_camera.launch">
+    <arg name="camera" value="$(arg camera_name)" />
+    <arg name="serial_no" value="$(arg camera_serial)" />
+    <arg name="enable_depth" value="false" />
+    <arg name="enable_color" value="true" />
+  </include>
+
+  <include file="$(find leap_hardware)/launch/rgmc_continuous_detection.launch">
+    <arg name="camera_name" value="$(arg camera_name)" />
+    <arg name="image_topic" value="color/image_raw" />
+    <arg name="tags_file" value="$(arg tags_file)" />
+  </include>
+</launch>

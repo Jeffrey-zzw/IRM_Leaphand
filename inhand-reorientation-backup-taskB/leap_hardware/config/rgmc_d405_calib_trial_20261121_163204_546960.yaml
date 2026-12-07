@@ -1,0 +1,19 @@
+# 候选外参，尚未独立绝对测量验证；只用于试验。
+parameters:
+  eye_on_hand: false
+  freehand_robot_movement: true
+  move_group: manipulator
+  move_group_namespace: /
+  namespace: /my_leap_hand_e2h_calib_eye_on_base/
+  robot_base_frame: palm_lower
+  robot_effector_frame: fingertip_3
+  tracking_base_frame: camera_d405_link
+  tracking_marker_frame: tag_34
+transformation:
+  x: -0.05864953531892229
+  y: -0.03830259245190562
+  z: -0.40489128348957204
+  qx: 0.7219091939588714
+  qy: -0.030123269861950575
+  qz: 0.6912722236995092
+  qw: 0.009078382676008315

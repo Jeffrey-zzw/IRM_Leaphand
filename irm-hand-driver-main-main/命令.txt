@@ -1,0 +1,215 @@
+跑完整全流程可以依次启动：
+
+source ~/inhand_ws/setup_ros.sh
+roslaunch leap_hardware camera_tag_check.launch
+
+source ~/inhand_ws/setup_ros.sh
+roslaunch leap_hardware existing_camera_object_check.launch
+
+source ~/inhand_ws/setup_ros.sh
+/usr/bin/python3 /opt/ros/noetic/lib/rqt_image_view/rqt_image_view /camera_d405/color/image_raw
+
+
+source ~/inhand_ws/setup_ros.sh
+roslaunch leap_hardware guarded_hand_trial.launch speed_raw:=50 accel_raw:=50 max_temp_c:=65
+
+
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u full_reorientation_fast_20261130/run.py
+
+加入拇指避让的版本：
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u full_reorientation_thumb_return_20261201/run.py
+
+
+
+
+
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u agent_hw.py _smooth_move_time:=1.5  _require_guarded_hand:=true _reset_max_tracking_error_deg:=1000000.0 _thumb_precontact_gap_mm:=17.5
+
+
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_task_B/scripts
+python -u taskB_highlevel.py
+
+source ~/inhand_ws/setup_ros.sh
+rosrun leap_hardware leap_joint_state_publisher.py
+
+source ~/inhand_ws/setup_ros.sh
+rosrun rviz rviz -d ~/inhand_ws/src/inhand_reorientation/my_robot_description/rviz/view_leaphand.rviz
+
+查看方块 X、Y、Z（mm）和复测用的折叠偏航 θ（°）。命令会复用正在订阅「识别方块」的 RViz，或自动打开一个窗口。
+source ~/inhand_ws/setup_ros.sh
+cd ~/irm-hand-driver-main
+/usr/bin/python3 scripts/FT_cube_pose_rviz.py
+
+记得检查一下复位
+/usr/bin/python3 ./scripts/FT_motor_test.py --speed-raw 50 --accel-raw 50 
+
+cd ~/irm-hand-driver-main
+/usr/bin/python3 ./scripts/FT_motor_test.py \
+  --device /dev/serial/by-id/usb-1a86_USB_Single_Serial_5C84289212-if00 \
+  --speed-raw 50 --accel-raw 50
+
+调0使用这个
+cd ~/irm-hand-driver-main
+python3 ./scripts/FT_setting_editor.py
+
+source ~/inhand_ws/setup_rlgpu.sh
+python ~/inhand_ws/src/inhand_reorientation/leap_task_B/scripts/test/test_action_client.py
+
+| 输入 | 执行内容 |
+|---|---|
+| `RESET_HAND` | 手部回到准备姿态 |
+| `RESET_OBJECT` | 按旋转复位位置调整方块 |
+| `RESET_OBJECT_AGGRESSIVE` | 执行边缘恢复动作 |
+| `ROT_CW` / `ROT_CCW` | 顺时针 / 逆时针旋转，包含抓取准备 |
+| `FLIP_OUT` | 向外翻转，包含抓取准备 |
+| `STOP` | 取消当前动作，程序随后会执行手部复位 |
+
+
+翻转固定动作
+
+先按本文开头在两个终端启动 camera_tag_check.launch 和 existing_camera_object_check.launch。已经运行的相机和方块位姿节点可直接复用。
+
+另开终端启动守护驱动。
+source ~/inhand_ws/setup_ros.sh
+roslaunch leap_hardware guarded_hand_trial.launch speed_raw:=50 accel_raw:=50
+
+复现 2026-11-28 22:12:06 的固定翻转（第 20 轮）
+
+沿用本节的相机和守护驱动，在回放终端执行下面的命令。
+source ~/inhand_ws/setup_ros.sh
+cd ~/irm-hand-driver-main
+/usr/bin/python3 scripts/FT_flip_replay_test.py \
+  --trajectory scripts/trajectories/fixed_flip_candidate7_thumb_hold_20261126_224920.csv \
+  --speed-raw 50 --accel-raw 50 \
+  --start-speed-deg-s 60 --replay-speed 1.0 --reset-move-time 1.5 \
+  --index-x-mm 10 --index-y-mm -2 --index-z-mm 0 \
+  --ring-x-mm -5 --ring-y-mm 4 --ring-z-mm -15 \
+  --thumb-x-mm 0 --thumb-y-mm 0 --thumb-z-mm 0
+
+
+双指面中心复位：速度参数（沿用最近一次实机的数值）
+
+沿用本文开头的相机和方块位姿节点。
+
+终端 1：启动电机驱动；修改 speed_raw 和 accel_raw 后重启此终端的驱动。
+source ~/inhand_ws/setup_ros.sh
+roslaunch leap_hardware guarded_hand_trial.launch speed_raw:=50 accel_raw:=5 plot_position_error_only:=true
+
+终端 2：启动执行器；修改参数后重启此终端的执行器。
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u agent_hw.py _smooth_move_time:=1.5 _require_guarded_hand:=true _reset_max_tracking_error_deg:=1000000.0 _thumb_precontact_gap_mm:=17.5
+
+终端 3：启动自动双指复位、固定翻转和 RViz。
+source ~/inhand_ws/setup_ros.sh
+/usr/bin/python3 -u ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware/middle_thumb_reset_test.py --auto-fixed-flip
+
+若只做一次双指复位、不执行固定翻转，把 --auto-fixed-flip 改成 --centered。
+省略模式参数可进行普通中指与拇指复位。三种模式均在发送动作前记录方块起点，在整轮动作成功后记录终点。每次采样最多等 3 秒，起点缺失时跳过本轮，终点缺失时坐标留空并记录状态。电机会话目录中的 middle_thumb_cube_positions_*.csv 记录 world 坐标系下方块中心的 XYZ（毫米）及各轮状态，终端会打印完整路径。
+终点采样结束后，直接回车开始下一轮，本轮评分留空。输入 1 再回车会将刚完成的一轮记为「效果很好」，评分保存后再空按一次回车开始下一轮。评分写入同一 CSV，阶段为 rating，manual_score 为 1。输入 q 退出。
+
+speed_raw：电机速度设定的原始值；数值越大，允许的电机速度越高。
+accel_raw：电机加速度设定的原始值；1–254 时数值越大，加速越快；0 表示最大加速度。
+_smooth_move_time：上位机单段过渡动作的插值时间（秒）；数值越小，目标更新越快。
+_thumb_precontact_gap_mm：拇指接触前目标相对面中心沿面外法线的总偏移，单位毫米；17.5 已包含指尖半径，不要再额外加 10 毫米。
+双指搬运分四小段，每小段计划时间是 _smooth_move_time 的四分之一；各段还会等待电机到位。
+电机速度与加速度、上位机插值时间共同影响实际动作；规划和到位等待也会耗时。
+双指测试开始前需要识别一次方块，动作过程中相机暂时丢失不会中断；优先使用固定避让姿态，空间不足时搜索食指、无名指的避让姿态。
+接触面只允许中指朝世界坐标正侧、拇指朝负侧；若两组接触面均无可行姿态，程序会拒绝动作。
+方块相对最近的正方向顺时针偏转超过 5° 时只使用 Y 向接触面；优先求 4 mm 内的解，找不到时使用较小误差的解；否则优先尝试双指离得较近的方向。
+自动流程每次复位后检查方块中心到 CHECK XY 的距离；超过 7.5 毫米则继续复位，达到后播放 candidate7 固定翻转轨迹并 reset_hand。
+
+方向迁移期间的只读手部预览（独立 ROS master，不控制电机）
+source ~/inhand_ws/setup_ros.sh
+rosrun leap_hardware readonly_hand_preview_session.py
+
+下面的单独节点使用原来的关节换算，不适用于上述预览；不要同时占用电机串口。
+
+
+只看rviz
+如果没有启动roscore:
+source ~/inhand_ws/setup_ros.sh
+roscore
+
+source ~/inhand_ws/setup_ros.sh && roslaunch leap_hardware readonly_hand_rviz.launch
+
+相机标定
+source ~/inhand_ws/setup_ros.sh
+roslaunch leap_hardware camera_tag_check.launch
+
+source ~/inhand_ws/setup_ros.sh
+roslaunch leap_hardware existing_camera_object_check.launch \
+  edit_calibration:=true use_rviz:=true
+
+
+中指和大拇指复位
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+
+python -u worldx_reset_trial.py \
+  --world-x-offset-mm 27 \
+  --middle-contact-margin-mm 7 \
+  --thumb-contact-margin-mm 0 \
+  --middle-contact-offset-mm 0 0 0 \
+  --thumb-contact-offset-mm 0 0 0 \
+  _smooth_move_time:=0.8 \
+  _require_guarded_hand:=true \
+  _reset_max_tracking_error_deg:=1000000.0 \
+  _thumb_precontact_gap_mm:=17.5 \
+  __name:=worldx_reset_trial_agent
+
+两根手指的 --*-contact-margin-mm 分别控制闭合和搬移时沿方块侧面向内的距离。中指默认 1 mm，拇指默认 0 mm。
+两根手指的 --*-contact-offset-mm 分别叠加世界坐标 X、Y、Z 偏置，单位毫米，默认 0 0 0，可填正数或负数。
+
+四指跟随复位（先启动相机、方块识别和 guarded_hand_trial.launch）
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u four_finger_reset_trial.py _smooth_move_time:=0.8
+按回车执行一轮，输入 q 退出。四指从 reset_hand 直接出发并返回。先依次尝试两组固定的食指、无名指 world XYZ 毫米偏置：(30, -50, 22) / (-27, 60, 8)，(28, -50, 14) / (10, 55, 20)。都失败后按 10、5、1 mm 网格搜索 X ±30 mm、食指 Y -60～-30 mm、无名指 Y 30～60 mm、Z 0～40 mm；1 mm 搜索可能耗时很长。四指模型间隙门槛为 0.5 mm，规划结果写入 four_finger_reset_results_*.csv。
+
+ring finger和大拇指复位
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u ring_thumb_reset_trial.py _smooth_move_time:=1.5
+
+方块目标读取与中指／拇指复位相同的配置，目前为 world X=−45.4 mm、Y=31.6 mm、偏航 0°。无名指规划不再要求方块中心或中心搬移路径位于此前的两块 XY 矩形中。食指避让目标为电机 ID 0–3 分别 −51.50°、34.37°、14.77°、81.12°，中指保持准备姿态。搬移完成后，无名指返回本轮准备姿态，拇指指尖返回 reset_hand 指尖位置的 world −Y 50 mm，X、Z 按模型保持不变，逆解容差 2 mm。若方块已经在目标点，本轮不会单独执行拇指偏置。偏置终点或规划返回路径未通过检查时，不执行搬移；动作结束前若实测关节起点下的返回路径未通过检查，会中止并尝试释放扭矩。
+
+单独边缘测试
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u edge_recovery_trial.py _smooth_move_time:=1.5
+
+连续复位并翻转测试（先启动本文开头的相机、方块识别和 speed_raw:=50 accel_raw:=50 守护驱动；退出其他手部控制程序）
+守护驱动启动时会先移动 13 号电机；连续测试脚本在按回车前只做初始化和离线轨迹计算。
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u continuous_reset_flip_trial.py
+
+按回车开始一轮，翻转完成或规划被拒绝后回到提示，再按回车开始下一轮；输入 q 退出，动作中 Ctrl+C 取消并请求释放扭矩。
+中指／拇指复位起点统计范围已加入 2026-11-29 16:47、16:53 和 16:56 三次连续测试成功起点；翻转位姿范围沿用 14:59 的统计结果。起点在中指／拇指复位范围内，就尝试中指／拇指复位；范围外先尝试无名指／拇指复位。无名指明确规划无解后重新读取位姿：若方块明显移动或进入中指范围，就从头判断；否则只按 world (X, Y, θ) 查询此前计算的拇指／无名指不接触绿色区域，在绿色区域直接尝试中指／拇指复位，不在则做边缘恢复。恢复后方块明显移动就从头判断，基本不动就尝试中指／拇指复位。中指规划无解结束本轮并回到回车提示；任一复位执行后，若不在翻转范围则从头判断，在范围内则回放一次最近的补偿翻转轨迹并返回 reset_hand。
+绿色区域数据位于 logs/edge_no_contact_20261129/palm_thumb_ring_regions.json，按 5° 切片查询；边界按不确定区域处理。其计算假设方块水平、边长 50 mm、world Z 为 89 mm，边缘恢复从 reset_hand 出发，不包含实机跟踪或相机误差。实际绿色区域是否碰到手指仍需实机验证。
+边缘恢复前后“基本不动”按 world X ≤ 1 mm、Y ≤ 4 mm、Z ≤ 2 mm、折叠偏航角 ≤ 2°、整体旋转 ≤ 10° 判断，阈值参考静止相机记录；若相机无有效新位姿或方块中心 world Z < 40 mm 则停止。直接复位仍检查最新起点、规划和电机反馈。
+中指与拇指复位沿用中指接触余量 7 mm、拇指余量和 XYZ 偏置 0、world-X 接近偏移 27 mm、接触前偏移 17.5 mm、单段 0.8 秒。无名指与拇指复用独立测试的规划、拇指 −Y 50 mm 返回偏置及单段 1.5 秒；边缘恢复单段 1.5 秒。翻转沿用食指 (10, -2, 0) mm、无名指 (-5, 4, -15) mm 偏置、起点过渡 60°/秒和 1 倍速回放。
+中指／拇指复位沿用最近的跟踪误差阈值 1000000° 和无时限到位等待；无名指／拇指复位沿用 30° 跟踪误差阈值和 3 秒到位等待。相机位姿不可用或驱动故障会停止；若复位开始前位姿变化，会重新判断。无名指／拇指规划仍检查方块高度、倾斜、逆解、关节范围和碰撞，方块高度或倾斜不符合规划条件以及传感器错误则停止本轮。结果和生成的补偿轨迹保存在本次电机会话目录中。统计范围只是经验范围，不能保证实机成功。
+
+顺时针旋转迁移及独立测试
+
+现在全流程的 ROT_CW 使用迁移包里的 chocolate-lake-144 模型：起始抓取目标高度相对方块中心为 +15 mm；神经网络每一步的四个指尖目标沿 world +Z 修正 5 mm，偏置不会逐帧累加。由于逆解与关节限位，实际模型目标可能不足 5 mm；旋转时模型误差超过 1 mm 或连续关节目标变化超过 30° 会打印提醒，但按迁移包逻辑继续执行。
+
+先启动本文开头的相机、方块识别和 guarded_hand_trial.launch，并退出 agent_hw.py、taskB_highlevel.py 及其他手部控制程序。守护驱动启动时会先移动 13 号电机。
+
+source ~/inhand_ws/setup_rlgpu.sh
+cd ~/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/hardware
+python -u clockwise_z_offset_trial.py _smooth_move_time:=1.5
+
+按回车执行抓取和顺时针旋转；运行中再次按回车停止并回到准备姿态，输入 q 停止后退出。此独立测试不会按目标角度自动停止。全流程也已使用相同的修正；如果执行器正在运行，需要重启执行器才会加载新代码。
+
+顺时针测试每轮在抓取前记录相机识别的方块起点 world X、Y（mm）和折叠偏航 θ（°，范围约 −45°～+45°，从上往下看逆时针为正）。动作停止并复位后，输入 1 再回车可将本轮标记为效果很好；评分后再按一次回车开始下一轮。也可以直接按回车跳过评分并开始下一轮。
+起点和评分保存在本次电机会话目录下的 clockwise_rotation_results_*.csv；若守护驱动没有开启电机日志，保存在 ~/inhand_ws/logs/。每轮起点一行，评分单独一行，通过 round 对应；评分行也会包含该轮起点。若没有新的方块位姿，本轮不运动，可调整方块后重试。

@@ -1,0 +1,27 @@
+<!-- Requires the existing camera_tag_check.launch and a rigidly attached tag. -->
+<launch>
+  <arg name="tag_frame" default="tag_34" />
+  <arg name="tracking_frame" default="camera_d405_link" />
+  <arg name="start_sampling_gui" default="true" />
+  <arg name="restore_samples" default="" />
+  <arg name="backup_directory" default="$(env HOME)/inhand_ws/calibration_checks" />
+  <include file="$(find leap_hardware)/launch/readonly_hand_state.launch" />
+  <group ns="inhand_readonly_calib_eye_on_base">
+    <param name="eye_on_hand" value="false" />
+    <param name="freehand_robot_movement" value="true" />
+    <param name="move_group_namespace" value="/" />
+    <param name="move_group" value="manipulator" />
+    <param name="robot_base_frame" value="palm_lower" />
+    <param name="robot_effector_frame" value="fingertip_3" />
+    <param name="tracking_base_frame" value="$(arg tracking_frame)" />
+    <param name="tracking_marker_frame" value="$(arg tag_frame)" />
+    <param name="inhand_display_consistency" value="true" />
+    <node pkg="leap_hardware" type="readonly_handeye_server.py"
+          name="easy_handeye_calibration_server" output="screen" required="true">
+      <param name="restore_samples" value="$(arg restore_samples)" />
+      <param name="backup_directory" value="$(arg backup_directory)" />
+    </node>
+    <node if="$(arg start_sampling_gui)" pkg="rqt_easy_handeye" type="rqt_easy_handeye"
+          name="$(anon namespace)_rqt" output="screen" />
+  </group>
+</launch>

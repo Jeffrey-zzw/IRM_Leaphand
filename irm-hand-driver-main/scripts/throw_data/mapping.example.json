@@ -1,0 +1,101 @@
+{
+  "description": "ID 和方向按用户提供的对应关系填写；假设所有电机归中 2048 对应仿真零位。",
+  "joints": [
+    {
+      "actuator": "if_mcp_act",
+      "id": 1,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "if_rot_act",
+      "id": 0,
+      "direction": -1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "if_pip_act",
+      "id": 2,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "if_dip_act",
+      "id": 3,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "mf_mcp_act",
+      "id": 5,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "mf_rot_act",
+      "id": 4,
+      "direction": -1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "mf_pip_act",
+      "id": 6,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "mf_dip_act",
+      "id": 7,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "rf_mcp_act",
+      "id": 9,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "rf_rot_act",
+      "id": 8,
+      "direction": -1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "rf_pip_act",
+      "id": 10,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "rf_dip_act",
+      "id": 11,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "th_cmc_act",
+      "id": 12,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "th_axl_act",
+      "id": 13,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "th_mcp_act",
+      "id": 14,
+      "direction": 1,
+      "zero_tick": 2048
+    },
+    {
+      "actuator": "th_ipl_act",
+      "id": 15,
+      "direction": 1,
+      "zero_tick": 2048
+    }
+  ]
+}

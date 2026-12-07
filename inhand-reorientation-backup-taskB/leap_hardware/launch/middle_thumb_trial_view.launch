@@ -1,0 +1,26 @@
+<!-- Reuse the existing camera/robot_state_publisher; do not start another TF tree. -->
+<launch>
+  <arg name="check_tolerance_mm" default="0" />
+  <arg name="show_cube_xy" default="false" />
+  <arg name="view_namespace" default="/" />
+  <arg name="trial_target_topic" default="" />
+  <arg name="show_edge_recovery" default="false" />
+  <group ns="$(arg view_namespace)">
+    <node pkg="leap_hardware" type="leap_joint_state_publisher.py"
+          name="middle_thumb_joint_states" output="screen" required="true" />
+    <node pkg="leap_hardware" type="task_target_markers.py"
+          name="middle_thumb_target_markers" output="screen" required="true">
+      <param name="topic" value="middle_thumb_trial/target_marker" />
+      <param name="check_tolerance_mm" value="$(arg check_tolerance_mm)" type="double" />
+      <param name="show_cube_xy" value="$(arg show_cube_xy)" type="bool" />
+      <param name="trial_target_topic" value="$(arg trial_target_topic)" type="str" />
+      <param name="show_edge_recovery" value="$(arg show_edge_recovery)" type="bool" />
+      <param name="edge_display_z" value="0.065" type="double" />
+    </node>
+    <node pkg="rviz" type="rviz" name="middle_thumb_trial_rviz"
+          args="-d $(find my_robot_description)/rviz/middle_thumb_trial.rviz"
+          output="screen" required="true">
+      <remap from="/middle_thumb_trial/target_marker" to="middle_thumb_trial/target_marker" />
+    </node>
+  </group>
+</launch>

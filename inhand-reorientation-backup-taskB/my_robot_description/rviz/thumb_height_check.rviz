@@ -1,0 +1,58 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Reference Frame: world
+      Cell Size: 0.05
+      Plane Cell Count: 10
+      Color: 120; 120; 120
+      Alpha: 0.4
+    - Class: rviz/RobotModel
+      Name: Hand (feedback)
+      Enabled: true
+      Robot Description: /thumb_height_check/robot_description
+      TF Prefix: thumb_height_check
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+      Update Interval: 0
+    - Class: rviz/MarkerArray
+      Name: Thumb tip and limit
+      Enabled: true
+      Marker Topic: /thumb_height_check/markers
+      Queue Size: 10
+    - Class: rviz/Marker
+      Name: Detected cube (optional)
+      Enabled: true
+      Marker Topic: /visualization_marker
+      Queue Size: 10
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/Measure
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Name: Current View
+      Distance: 0.45
+      Focal Point:
+        X: -0.03
+        Y: 0.03
+        Z: 0.06
+      Pitch: 0.65
+      Yaw: 0.8
+Window Geometry:
+  Height: 800
+  Width: 1200

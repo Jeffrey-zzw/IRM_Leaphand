@@ -1,0 +1,167 @@
+{
+  "source_session": "/home/irm/inhand_ws/src/inhand_reorientation/leap_sim/leapsim/experiments/fixed_flip/results/20261125_candidate",
+  "source_phase": "SIM_FIXED_FLIP_CANDIDATE_7",
+  "source_type": "Isaac Gym fixed policy candidate, not an actual hardware recording",
+  "frame_count": 40,
+  "duration_s": "1.949992",
+  "motor_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "source_speed_raw": null,
+  "source_accel_raw": null,
+  "initial_feedback": {
+    "0": {
+      "position_ticks": 1501,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "1": {
+      "position_ticks": 2507,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "2": {
+      "position_ticks": 3079,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "3": {
+      "position_ticks": 2210,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "4": {
+      "position_ticks": 2055,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "5": {
+      "position_ticks": 2395,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "6": {
+      "position_ticks": 2791,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "7": {
+      "position_ticks": 2627,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "8": {
+      "position_ticks": 2730,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "9": {
+      "position_ticks": 2483,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "10": {
+      "position_ticks": 3276,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "11": {
+      "position_ticks": 2054,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "12": {
+      "position_ticks": 2190,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "13": {
+      "position_ticks": 3132,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "14": {
+      "position_ticks": 2775,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    },
+    "15": {
+      "position_ticks": 2826,
+      "position_source": "simulated nominal initial grasp, not a measured feedback sample"
+    }
+  },
+  "command_range_deg": {
+    "0": [
+      -60.029296875,
+      -29.70703125
+    ],
+    "1": [
+      34.453125,
+      53.349609375
+    ],
+    "2": [
+      68.466796875,
+      105.732421875
+    ],
+    "3": [
+      13.974609375,
+      69.697265625
+    ],
+    "4": [
+      -0.263671875,
+      19.072265625
+    ],
+    "5": [
+      32.16796875,
+      63.369140625
+    ],
+    "6": [
+      32.51953125,
+      66.005859375
+    ],
+    "7": [
+      30.9375,
+      101.162109375
+    ],
+    "8": [
+      59.94140625,
+      59.94140625
+    ],
+    "9": [
+      35.33203125,
+      62.138671875
+    ],
+    "10": [
+      70.400390625,
+      107.9296875
+    ],
+    "11": [
+      2.98828125,
+      51.591796875
+    ],
+    "12": [
+      -5.361328125,
+      19.3359375
+    ],
+    "13": [
+      74.53125,
+      117.0703125
+    ],
+    "14": [
+      66.26953125,
+      80.947265625
+    ],
+    "15": [
+      68.90625,
+      79.1015625
+    ]
+  },
+  "nominal_cube_world_xyz_m": [
+    -0.0525,
+    0.03,
+    0.08862207835283338
+  ],
+  "nominal_cube_yaw_deg": -90,
+  "quantization": "hardware_controller sim-to-real order, then int((q_rad + 3.14159)/(2*pi/4096))",
+  "note": "No physical speed, acceleration, current or real-world success was modeled. Initial posture is a nominal simulation target, not a previously recorded actual position."
+}

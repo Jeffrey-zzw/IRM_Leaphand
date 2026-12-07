@@ -1,0 +1,26 @@
+<!-- Start the ID 0 / 19 mm camera separately. Exit other hand drivers first. -->
+<launch>
+  <arg name="execute" default="false" />
+  <arg name="port" default="/dev/ttyACM0" />
+  <arg name="speed_raw" default="500" />
+  <arg name="accel_raw" default="100" />
+  <arg name="max_step_deg" default="8.0" />
+  <arg name="plan_file" default="$(find leap_hardware)/config/auto_handeye_id0_poses.json" />
+  <arg name="backup_directory" default="$(env HOME)/inhand_ws/calibration_checks" />
+
+  <include file="$(find my_robot_description)/launch/load_leaphand.launch" />
+  <node pkg="robot_state_publisher" type="robot_state_publisher"
+        name="auto_handeye_robot_state_publisher" output="screen">
+    <remap from="joint_states" to="/auto_handeye/joint_states" />
+  </node>
+  <node pkg="leap_hardware" type="auto_handeye_id0.py" name="auto_handeye_id0"
+        output="screen" required="true">
+    <param name="execute" value="$(arg execute)" type="bool" />
+    <param name="port" value="$(arg port)" />
+    <param name="speed_raw" value="$(arg speed_raw)" type="int" />
+    <param name="accel_raw" value="$(arg accel_raw)" type="int" />
+    <param name="max_step_deg" value="$(arg max_step_deg)" type="double" />
+    <param name="plan_file" value="$(arg plan_file)" />
+    <param name="backup_directory" value="$(arg backup_directory)" />
+  </node>
+</launch>
